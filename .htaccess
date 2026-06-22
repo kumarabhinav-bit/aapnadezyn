@@ -1,0 +1,5 @@
+RewriteEngine On
+RewriteBase /aapna/
+
+# Redirect sitemap.xml to sitemap.php dynamically for search engine crawlers
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
