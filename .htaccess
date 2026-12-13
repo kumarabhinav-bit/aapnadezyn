@@ -1,0 +1,19 @@
+RewriteEngine On
+RewriteBase /aapnadezyn/
+
+# Reject trailing path info after .php files (e.g. index.php/wrong.php)
+RewriteCond %{REQUEST_URI} \.php/.+ [NC]
+RewriteRule ^ 404.php [L]
+
+# Custom Error Pages
+ErrorDocument 404 /aapnadezyn/404.php
+ErrorDocument 403 /aapnadezyn/404.php
+ErrorDocument 500 /aapnadezyn/404.php
+
+# Redirect sitemap.xml to sitemap.php dynamically for search engine crawlers
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# Route any invalid/non-existent URL to 404.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ 404.php [L]
